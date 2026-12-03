@@ -103,7 +103,7 @@ Scripts and AI agents use the CLI through `--json`, so it is a contract, not a s
 
 ## Testing
 
-- **Before pushing:** `cargo fmt`, `cargo clippy --all-targets -- -D warnings`, `cargo test`, `cargo test --features staging`.
+- **Before pushing:** `cargo fmt`, `cargo clippy --all-targets -- -D warnings`, `cargo test`, `cargo test --features staging`, and `check_stub.py` if the CLI sends or reads something new (see *Expectations of the upstream APIs*).
 - **Interactive flows** are tested with the scripted prompter (`prompt::scripted::Script`) against `api_server()`, which mocks `/whoami`. Check the full `asked` list, so a new or reordered question shows up in review.
 - **Never touch the real macOS keychain**, in tests or manual runs: a new build makes macOS ask for your password. Use made-up role names, a temp `HOME`, or a local stub API.
 - **Never run a pager under a pty** unless it exits on its own (`PAGER='head -5'`) or with `--no-pager`, or the run hangs.
@@ -113,8 +113,8 @@ Scripts and AI agents use the CLI through `--json`, so it is a contract, not a s
 The CLI's tests mock source.coop and data.source.coop with hand-written responses, so they pass even when the real API has moved. The stub (`docs/recorder/stub.py`) is the one place those expectations are checked against a real spec, by `docs/recorder/check_stub.py`.
 
 - **Any change that makes the CLI send or read something new** (an endpoint, a query parameter, a response field, a status code, a problem type) updates the stub and `fixtures.json` in the same PR, and adds a request to `requests()` in `check_stub.py`, so the expectation is checked against the OpenAPI spec.
-- **Run it before pushing:** `uv run --with jsonschema python docs/recorder/check_stub.py`. To check a preview or production instead of staging, pass its spec URL, or run the *Demo stub* workflow by hand with the `spec` input.
-- **data.source.coop** (the S3 and STS side, used by `sts.rs` and the `s3_*` fields) has no spec to check against. Its contract test, `tests/test_contract.py` in that repo, covers what the proxy reads from source.coop, not what the CLI reads from the proxy. Name any new proxy behaviour the CLI relies on in the PR, under *Follow-ups elsewhere*.
+- **Run it before pushing.** CI runs it only on PRs that touch `docs/recorder/`, so a CLI change that forgets the stub is not caught there: `uv run --with jsonschema python docs/recorder/check_stub.py`. To check a preview or production instead of staging, pass its spec URL, or run the *Demo stub* workflow by hand with the `spec` input.
+- **data.source.coop** (the S3 and STS side, used by `sts.rs` and the `s3_*` fields) has no spec to check against. Its contract test, `tests/test_contract.py` in [source-cooperative/data.source.coop](https://github.com/source-cooperative/data.source.coop), covers what the proxy reads from source.coop, not what the CLI reads from the proxy. Name any new proxy behaviour the CLI relies on in the PR, under *Follow-ups elsewhere*.
 - A field the CLI reads that the spec doesn't declare is an upstream gap: say so in the PR rather than relying on it.
 
 ## Git
