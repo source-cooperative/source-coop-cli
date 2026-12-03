@@ -1147,9 +1147,8 @@ async fn act(
 }
 
 /// The accounts `me`, a `/whoami` session, might own service accounts under:
-/// their own, then each organization they own or maintain. Whether each may
-/// is the owner's `create_service_accounts` flag, which `/whoami` doesn't
-/// show for organizations, so the API decides; this only chooses what to offer.
+/// their own, then each organization they own or maintain. Which of them may
+/// is the API's call; this only chooses what to offer.
 fn owners(me: &Value) -> Vec<String> {
     let account = me.get("account").unwrap_or(&Value::Null);
     if disabled(account) || str_field(account, "type") == "service" {
