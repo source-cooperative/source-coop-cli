@@ -22,5 +22,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install jsonschema
-      - run: python docs/recorder/check_stub.py "${{ inputs.spec }}"
-        # Empty on pull_request: the script then defaults to staging.
+      - run: python docs/recorder/check_stub.py "$SPEC"
+        env:
+          # inputs.spec is empty on pull_request, so default to staging here.
+          SPEC: ${{ inputs.spec || 'https://staging.source.coop/api/openapi' }}
