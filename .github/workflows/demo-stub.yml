@@ -7,6 +7,10 @@ on:
   pull_request:
     paths: ["docs/recorder/**", ".github/workflows/demo-stub.yml"]
   workflow_dispatch:
+    inputs:
+      spec:
+        description: OpenAPI spec URL to check against (a preview, or production)
+        default: https://staging.source.coop/api/openapi
 
 jobs:
   check:
@@ -18,4 +22,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install jsonschema
-      - run: python docs/recorder/check_stub.py
+      - run: python docs/recorder/check_stub.py "$SPEC"
+        env:
+          # inputs.spec is empty on pull_request, so default to staging here.
+          SPEC: ${{ inputs.spec || 'https://staging.source.coop/api/openapi' }}

@@ -46,9 +46,7 @@
       "type": "organization",
       "name": "Demo Org",
       "disabled": false,
-      "flags": [
-        "create_service_accounts"
-      ],
+      "flags": [],
       "created_at": "2025-01-02T09:00:00Z",
       "updated_at": "2025-01-02T09:00:00Z",
       "metadata_public": {
