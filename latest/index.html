@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>source-coop CLI guide</title>
-<meta name="docs-version" content="main">
+<meta name="docs-version" content="v0.4.0">
 <meta name="docs-base" content="/">
 <meta name="docs-page" content="">
 <meta name="docs-repo" content="https://github.com/source-cooperative/source-coop-cli">
@@ -41,7 +41,7 @@
     </div>
     <div class="version">
       <button class="version-button" type="button" aria-expanded="false" aria-controls="versions" disabled>
-        <span class="version-name">main</span>
+        <span class="version-name">v0.4.0</span>
         <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
       </button>
       <div class="version-menu" id="versions" hidden></div>
@@ -58,7 +58,7 @@
   <nav class="toc" aria-label="Guide">
     <details open>
       <summary>Contents</summary>
-      <ul><li class="group">Get started</li><li><a href="" aria-current="page">Overview</a><ul><li><a href="#quick-start">Quick start</a></li></ul></li><li><a href="install/">Install</a></li><li><a href="signing-in/">Signing in</a></li><li class="group">Get data</li><li><a href="reading-data-with-aws-tools/">Reading data with AWS tools</a></li><li class="group">Manage source.coop</li><li><a href="managing-products/">Managing products</a></li><li><a href="managing-members/">Managing members</a></li><li><a href="managing-service-accounts/">Managing service accounts</a></li><li><a href="service-account-sign-ins/">Service account sign-ins</a></li><li class="group">How commands work</li><li><a href="prompts/">Prompts</a></li><li><a href="browsing-with--i/">Browsing with <code>-i</code></a></li><li><a href="shell-completion/">Shell completion</a></li><li class="group">Automate</li><li><a href="scripts-and-ai-agents/">Scripts and AI agents</a></li><li><a href="any-api-request/">Any API request</a></li><li class="group">Reference</li><li><a href="configuration/">Configuration</a></li><li><a href="credential-storage/">Credential storage</a></li></ul>
+      <ul><li class="group">Get started</li><li><a href="" aria-current="page">Overview</a><ul><li><a href="#quick-start">Quick start</a></li></ul></li><li><a href="install/">Install</a></li><li><a href="signing-in/">Signing in</a></li><li class="group">Work with data</li><li><a href="reading-data-with-aws-tools/">Reading data with AWS tools</a></li><li><a href="uploading-data-with-aws-tools/">Uploading data with AWS tools</a></li><li class="group">Manage source.coop</li><li><a href="accounts/">Accounts</a></li><li><a href="products/">Products</a></li><li><a href="members/">Members</a></li><li><a href="invitations/">Invitations</a></li><li><a href="service-accounts/">Service accounts</a></li><li class="group">How commands work</li><li><a href="prompts/">Prompts</a></li><li><a href="browsing-with--i/">Browsing with <code>-i</code></a></li><li><a href="shell-completion/">Shell completion</a></li><li class="group">Automate</li><li><a href="scripts-and-ai-agents/">Scripts and AI agents</a></li><li><a href="any-api-request/">Any API request</a></li><li class="group">Reference</li><li><a href="configuration/">Configuration</a></li><li><a href="credential-storage/">Credential storage</a></li><li><a href="troubleshooting/">Troubleshooting</a></li></ul>
     </details>
   </nav>
   <main id="main">
@@ -66,39 +66,39 @@
 <p>The command line for <a href="https://source.coop">Source Cooperative</a>. Use it to:</p>
 <ul>
 <li><strong>Get data credentials.</strong> Sign in through your browser once. AWS tools then get temporary S3 credentials for the Source Cooperative data proxy, and the CLI renews them when they expire.</li>
-<li><strong>Manage source.coop.</strong> List, view, create, edit and delete products, members and service accounts. The source.coop API applies the same rules as the web UI.</li>
+<li><strong>Manage source.coop.</strong> List, view, create, edit and delete products, members and service accounts, and create and edit organizations. The source.coop API applies the same rules as the web UI.</li>
 </ul>
 <p>All commands work the same way:</p>
 <ul>
 <li>At a terminal, a command asks for the values that you do not give.</li>
 <li><code>-i</code> shows records full screen, for you to move through.</li>
-<li><code>--json</code> and the exit codes are stable, for scripts and AI agents.</li>
+<li><code>--json</code> output and exit codes keep their format between releases (new fields may appear; none are renamed or removed), for scripts and AI agents.</li>
 </ul>
 <p>This guide is also a website, with a page for each section and docs for each release, plus <code>next</code> for what's on main and not yet released: <a href="https://cli.source.coop/">https://cli.source.coop/</a>.</p>
 <p>The demos in this guide use a stand-in for the API with made-up records (<code>demo-org</code>, <code>demo-user</code>), and a made-up session where they show you signed in. They show production's addresses (<code>source.coop</code>, <code>data.source.coop</code>), but <code>demo-org</code> and <code>demo-user</code> don't exist there.</p>
 <h3 id="quick-start">Quick start</h3>
-<pre><code class="language-bash"># sign in through your browser, once
-source-coop auth login
+<pre><code class="language-bash"><span class="c1"># sign in through your browser, once</span>
+<span class="nf">source-coop</span><span class="w"> </span>auth<span class="w"> </span>login
 
-# an account's products
-source-coop product list my-org
+<span class="c1"># an account's products</span>
+<span class="nf">source-coop</span><span class="w"> </span>product<span class="w"> </span>list<span class="w"> </span>demo-org
 
-# asks for each value a new product needs
-source-coop product create
+<span class="c1"># asks for each value a new product needs</span>
+<span class="nf">source-coop</span><span class="w"> </span>product<span class="w"> </span>create
 
-# after you add the AWS profile (below)
-aws s3 ls s3://my-org/my-data --profile source-coop
+<span class="c1"># after you add the AWS profile (below)</span>
+<span class="nf">aws</span><span class="w"> </span>s3<span class="w"> </span>ls<span class="w"> </span>s3://demo-org/my-data<span class="w"> </span><span class="na">--profile</span><span class="w"> </span>source-coop
 </code></pre>
 <p><code>source-coop --help</code> lists the commands. <code>source-coop &lt;command&gt; --help</code> lists the flags of a command, with examples.</p>
 <figure class="demo" data-demo="tour"><noscript><img src="demos/tour.svg" alt="source-coop: an account&#x27;s products, one product, then as --json"></noscript><figcaption><code>source-coop</code>: an account's products, one product, then as <code>--json</code></figcaption></figure>
 <p><strong>Contents</strong></p>
 <ul>
 <li><strong>Get started:</strong> <a href="install/">Install</a>, <a href="signing-in/">Signing in</a></li>
-<li><strong>Get data:</strong> <a href="reading-data-with-aws-tools/">Reading data with AWS tools</a></li>
-<li><strong>Manage source.coop:</strong> <a href="managing-products/">Products</a>, <a href="managing-members/">Members</a>, <a href="managing-service-accounts/">Service accounts</a>, <a href="service-account-sign-ins/">Service account sign-ins</a></li>
+<li><strong>Work with data:</strong> <a href="reading-data-with-aws-tools/">Reading data with AWS tools</a>, <a href="uploading-data-with-aws-tools/">Uploading data with AWS tools</a></li>
+<li><strong>Manage source.coop:</strong> <a href="accounts/">Accounts</a>, <a href="products/">Products</a>, <a href="members/">Members</a>, <a href="invitations/">Invitations</a>, <a href="service-accounts/">Service accounts</a></li>
 <li><strong>How commands work:</strong> <a href="prompts/">Prompts</a>, <a href="browsing-with--i/">Browsing with <code>-i</code></a>, <a href="shell-completion/">Shell completion</a></li>
 <li><strong>Automate:</strong> <a href="scripts-and-ai-agents/">Scripts and AI agents</a>, <a href="any-api-request/">Any API request</a></li>
-<li><strong>Reference:</strong> <a href="configuration/">Configuration</a>, <a href="credential-storage/">Credential storage</a></li>
+<li><strong>Reference:</strong> <a href="configuration/">Configuration</a>, <a href="credential-storage/">Credential storage</a>, <a href="troubleshooting/">Troubleshooting</a></li>
 </ul>
 
     <nav class="pager" aria-label="Pages"><span></span><a class="pager-next" href="install/" rel="next"><span>Next</span>Install</a></nav>
