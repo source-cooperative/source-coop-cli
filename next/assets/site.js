@@ -72,7 +72,7 @@
       note.innerHTML = '<div><span>' + (unreleased ? "These docs are for <code></code>, not yet released." : "These docs are for <code></code>.") +
         (newest ? ' The latest release is <code></code>.' : "") + '</span>' +
         '<a href="' + base + 'latest/' + page + '">Go to the latest docs</a>' +
-        '<span>Run <code>source-coop --version</code> to see yours.</span></div>';
+        '<span>To see your version, run <code>source-coop --version</code>.</span></div>';
       var codes = note.querySelectorAll("code");
       codes[0].textContent = unreleased ? "main" : version;
       if (newest) codes[1].textContent = newest;
