@@ -11,7 +11,7 @@ All commands work the same way:
 
 - At a terminal, a command asks for the values that you do not give.
 - `-i` shows records full screen, for you to move through.
-- `--json` and the exit codes are stable, for scripts and AI agents.
+- `--json` output and exit codes keep their format between releases (new fields may appear; none are renamed or removed), for scripts and AI agents.
 
 This guide is also a website, with a page for each section and docs for each release, plus `next` for what's on main and not yet released: <https://cli.source.coop/>.
 
@@ -24,13 +24,13 @@ The demos in this guide use a stand-in for the API with made-up records (`demo-o
 source-coop auth login
 
 # an account's products
-source-coop product list my-org
+source-coop product list demo-org
 
 # asks for each value a new product needs
 source-coop product create
 
 # after you add the AWS profile (below)
-aws s3 ls s3://my-org/my-data --profile source-coop
+aws s3 ls s3://demo-org/my-data --profile source-coop
 ```
 
 `source-coop --help` lists the commands. `source-coop <command> --help` lists the flags of a command, with examples.
@@ -322,13 +322,13 @@ The profile from [Reading data with AWS tools](#reading-data-with-aws-tools) als
 
 ```bash
 # one file
-aws s3 cp data.parquet s3://my-org/my-data/data.parquet --profile source-coop
+aws s3 cp data.parquet s3://demo-org/my-data/data.parquet --profile source-coop
 
 # a folder, copying only new and changed files
-aws s3 sync ./output s3://my-org/my-data/output/ --profile source-coop
+aws s3 sync ./output s3://demo-org/my-data/output/ --profile source-coop
 
 # remove an object
-aws s3 rm s3://my-org/my-data/old.parquet --profile source-coop
+aws s3 rm s3://demo-org/my-data/old.parquet --profile source-coop
 ```
 
 The data proxy accepts a write when all of these are true. Otherwise it answers `AccessDenied`.
@@ -337,7 +337,7 @@ The data proxy accepts a write when all of these are true. Otherwise it answers 
 - **Its data connection accepts writes.** A read-only connection refuses them, whoever writes.
 - **Your role writes.** The default role does. `ReadOnly` does not.
 
-Name the object, or end the path with `/`. `aws s3 cp data.parquet s3://my-org/my-data` has no object key, and the proxy refuses it with `Missing object key`.
+Name the object, or end the path with `/`. `aws s3 cp data.parquet s3://demo-org/my-data` has no object key, and the proxy refuses it with `Missing object key`.
 
 To upload from a GitHub Actions workflow or a script, sign in as a [service account](#service-accounts) with write access to the product (see [Access to products](#access-to-products)). `service-account usage` prints a workflow that signs in (see [Use a service account](#use-a-service-account)). Replace its last step, `aws s3 ls`, with your `aws s3 sync`.
 
@@ -360,10 +360,10 @@ source-coop account list --json
 source-coop account list -i
 
 # one account: its name, websites, email, bio and dates
-source-coop account view my-org
+source-coop account view demo-org
 
 # open its page in the browser
-source-coop account view my-org -w
+source-coop account view demo-org -w
 ```
 
 `list` shows one row for each account: its ID, its type (`individual` or `organization`) and its name. On a terminal, it shows them in your pager (`--no-pager` prints directly). When piped, the rows are tab-separated, with no header. A disabled organization is left out, with a note, unless you are one of its owners or maintainers: source.coop doesn't show it to its other members. `list` and `view` show only some of an account's fields. `--json` has all of them, such as its flags.
@@ -377,15 +377,15 @@ source-coop account view my-org -w
 source-coop account create
 
 # from flags; --website can be repeated
-source-coop account create my-org --name "My Org" --bio "Open climate data" --website my-org.example
+source-coop account create demo-org --name "My Org" --bio "Open climate data" --website demo-org.example
 
 # from a file or stdin; flags win
-echo '{"name": "My Org", "email": "data@my-org.example"}' | source-coop account create my-org -F - --json
+echo '{"name": "My Org", "email": "data@demo-org.example"}' | source-coop account create demo-org -F - --json
 ```
 
 You become the organization's owner. You can create organizations only if source.coop has given your account permission. Otherwise the API refuses with exit code 4.
 
-The name defaults to one made from the ID, as on the web: `my-org` becomes `My Org`. If the ID is taken, the CLI asks for another. Going back, drafts and the sign-in check work as for products (see [Prompts](#prompts)). `create` prints the organization's page on stdout, so `url=$(source-coop account create …)` works.
+The name defaults to one made from the ID, as on the web: `demo-org` becomes `My Org`. If the ID is taken, the CLI asks for another. Going back, drafts and the sign-in check work as for products (see [Prompts](#prompts)). `create` prints the organization's page on stdout, so `url=$(source-coop account create …)` works.
 
 People get their accounts when they sign up on the website. To create an account for software, use [`service-account create`](#service-accounts).
 
@@ -395,20 +395,20 @@ People get their accounts when they sign up on the website. To create an account
 
 ```bash
 # the edit form: name, bio and location
-source-coop account edit my-org
+source-coop account edit demo-org
 
 # select the account first
 source-coop account edit -i
 
 # from flags; an empty string clears a field
-source-coop account edit my-org --bio "Open climate data" --location ""
-source-coop account edit my-org --website my-org.example --website docs.my-org.example   # replaces the websites
-source-coop account edit my-org --email data@my-org.example --ror-id 05abc1234
+source-coop account edit demo-org --bio "Open climate data" --location ""
+source-coop account edit demo-org --website demo-org.example --website docs.demo-org.example   # replaces the websites
+source-coop account edit demo-org --email data@demo-org.example --ror-id 05abc1234
 source-coop account edit my-ada --orcid 0000-0002-1825-0097
 
 # turn an organization off, or back on
-source-coop account edit my-org --disable
-source-coop account edit my-org --enable
+source-coop account edit demo-org --disable
+source-coop account edit demo-org --enable
 ```
 
 You can edit your own account and the organizations you own or maintain. Only owners can disable or enable an organization. A disabled account can't sign in, and nothing new can be attached to it.
@@ -428,7 +428,7 @@ There is no `account delete`: source.coop never deletes people or organizations.
 source-coop product list
 
 # the products of one account, as JSON
-source-coop product list my-org --json
+source-coop product list demo-org --json
 
 # one row for each product; tab-separated when piped
 source-coop product list --format table
@@ -443,16 +443,16 @@ source-coop product list --tags zarr,climate --featured
 source-coop product list -L 100
 
 # move through them full screen (see "Browsing with -i")
-source-coop product list my-org -i
+source-coop product list demo-org -i
 
 # one product
-source-coop product view my-org/my-product
+source-coop product view demo-org/my-product
 
 # open its page in the browser
-source-coop product view my-org/my-product -w
+source-coop product view demo-org/my-product -w
 
 # its screen, with shortcuts; with no name, select one first
-source-coop product view my-org/my-product -i
+source-coop product view demo-org/my-product -i
 ```
 
 `list` has two formats:
@@ -465,7 +465,7 @@ On a terminal, `list` shows the products in your pager and gets more pages as yo
 `view` and the details format show the product's `S3` path and the data proxy to read it through, such as `s3://demo-org/demo-data/ on https://data.source.coop`. An S3 tool needs both: the path alone sends requests to AWS. With `--json`, each product also has `s3_uri` and `s3_endpoint`, the proxy (`--proxy-url`, `https://data.source.coop` by default) to send requests to. Use those, not a mirror's `prefix`, which is where the proxy keeps the data in its storage. Public data can be read without signing in:
 
 ```bash
-p=$(source-coop product view my-org/my-product --json)
+p=$(source-coop product view demo-org/my-product --json)
 aws s3 ls "$(jq -r .s3_uri <<<"$p")" --endpoint-url "$(jq -r .s3_endpoint <<<"$p")" --no-sign-request
 ```
 
@@ -484,14 +484,14 @@ To read restricted data or to write, see [Reading data with AWS tools](#reading-
 source-coop product create
 
 # asks for the other values
-source-coop product create my-org/my-product
+source-coop product create demo-org/my-product
 
 # all values from flags
-source-coop product create my-org/my-product -t "My product" -d "What's in it" \
+source-coop product create demo-org/my-product -t "My product" -d "What's in it" \
     --visibility public --data-connection my-connection
 
 # values from JSON on stdin
-echo '{"title": "My product"}' | source-coop product create my-org/my-product -F -
+echo '{"title": "My product"}' | source-coop product create demo-org/my-product -F -
 ```
 
 Give the values as flags (`--title`, `--description`, `--visibility`, `--data-connection`), as a JSON object with `--from-file PATH` (`-` for stdin), or both. Flags take priority.
@@ -513,16 +513,16 @@ You cannot change a product's data connection after you create it. For how to go
 
 ```bash
 # a form of its fields
-source-coop product edit my-org/my-product
+source-coop product edit demo-org/my-product
 
 # change one field
-source-coop product edit my-org/my-product --visibility unlisted
+source-coop product edit demo-org/my-product --visibility unlisted
 
 # change one field and print the result as JSON
-source-coop product edit my-org/my-product -d "New description" --json
+source-coop product edit demo-org/my-product -d "New description" --json
 
 # --enable makes it active again (admins only)
-source-coop product edit my-org/my-product --disable
+source-coop product edit demo-org/my-product --disable
 
 # select one of your account's products
 source-coop product edit -i
@@ -545,13 +545,13 @@ With no flags, `edit` opens a full-screen form of the title, description and vis
 
 ```bash
 # asks you to type the name
-source-coop product delete my-org/my-product
+source-coop product delete demo-org/my-product
 
 # keep its objects in storage
-source-coop product delete my-org/my-product --preserve-data
+source-coop product delete demo-org/my-product --preserve-data
 
 # no questions, for scripts
-source-coop product delete my-org/my-product --yes --json
+source-coop product delete demo-org/my-product --yes --json
 
 # select one of your account's products
 source-coop product delete -i
@@ -591,19 +591,19 @@ With `--json`, these commands print the memberships as the API gives them: `memb
 
 ```bash
 # members and open invitations
-source-coop member list my-org
+source-coop member list demo-org
 
 # the members of a product, as JSON
-source-coop member list my-org/my-data --json
+source-coop member list demo-org/my-data --json
 
 # only open invitations
-source-coop member list my-org --state invited
+source-coop member list demo-org --state invited
 
 # move through the members full screen
-source-coop member list my-org -i
+source-coop member list demo-org -i
 
 # one member; -i for its screen
-source-coop member view my-org alice
+source-coop member view demo-org alice
 ```
 
 ![`member list` and `view`, then `--json`](docs/demos/member-list.svg)
@@ -620,13 +620,13 @@ source-coop member view my-org alice
 
 ```bash
 # invite two accounts to an organization
-source-coop member invite my-org alice bob --role maintainers
+source-coop member invite demo-org alice bob --role maintainers
 
 # invite each account listed in a file to a product
-source-coop member invite my-org/my-data -A people.txt --role read_data
+source-coop member invite demo-org/my-data -A people.txt --role read_data
 
 # asks who to invite, and the role
-source-coop member invite my-org
+source-coop member invite demo-org
 ```
 
 `invite` takes account IDs as arguments.
@@ -644,10 +644,10 @@ source-coop member invite my-org
 
 ```bash
 # give a member another role
-source-coop member edit my-org alice --role owners
+source-coop member edit demo-org alice --role owners
 
 # select a member, then a role
-source-coop member edit my-org -i
+source-coop member edit demo-org -i
 ```
 
 Without `--role`, `edit` asks for a role, starting from the current one. You cannot change the role of an invitation. Revoke it and invite again.
@@ -658,10 +658,10 @@ Without `--role`, `edit` asks for a role, starting from the current one. You can
 
 ```bash
 # also withdraws an open invitation
-source-coop member revoke my-org alice
+source-coop member revoke demo-org alice
 
 # end your own membership
-source-coop member leave my-org
+source-coop member leave demo-org
 ```
 
 `revoke` asks you to confirm. For your own membership, you must also type the organization or product name.
@@ -693,10 +693,10 @@ source-coop invitation list -i
 
 ```bash
 # accept an invitation to a product
-source-coop invitation accept my-org/my-data
+source-coop invitation accept demo-org/my-data
 
 # reject an invitation to an organization
-source-coop invitation reject my-org
+source-coop invitation reject demo-org
 
 # select an invitation
 source-coop invitation accept -i
@@ -710,27 +710,27 @@ When you accept, you become a member with the role of the invitation. With `--js
 
 A service account is an account for software, such as a GitHub Actions workflow or a script with an API key. It has an owner: you, or an organization that you own or maintain. source.coop must first let that account own service accounts.
 
-A service account's ID is the owner's ID, then `--`, then its own name: `my-org--nightly-sync`. AWS tools use this ID: `role-to-assume: arn:aws:iam::my-org--nightly-sync:role/FullAccess`.
+A service account's ID is the owner's ID, then `--`, then its own name: `demo-org--nightly-sync`. AWS tools use this ID: `role-to-assume: arn:aws:iam::demo-org--nightly-sync:role/FullAccess`.
 
 `source-coop service-account` shows a service account as the web UI does: what it is, how it signs in, and the products it can use.
 
 ### List and view
 
 ```bash
-# my-org's service accounts (yours, with no owner)
-source-coop service-account list my-org
+# demo-org's service accounts (yours, with no owner)
+source-coop service-account list demo-org
 
 # print directly, not in the pager
-source-coop service-account list my-org --no-pager
+source-coop service-account list demo-org --no-pager
 
 # move through them full screen (keys as for products)
-source-coop service-account list my-org -i
+source-coop service-account list demo-org -i
 
 # --json adds `trusts`, `keys` and `memberships`
-source-coop service-account view my-org--nightly-sync
+source-coop service-account view demo-org--nightly-sync
 
 # open its page in the browser
-source-coop service-account view my-org--nightly-sync -w
+source-coop service-account view demo-org--nightly-sync -w
 ```
 
 ![`service-account list`: an owner's service accounts, then as `--json`](docs/demos/service-account-list.svg)
@@ -750,8 +750,8 @@ source-coop service-account view my-org--nightly-sync -w
 source-coop service-account create
 
 # all values from flags
-source-coop service-account create my-org--nightly-sync --name "Nightly sync" \
-    --github my-org/data --branch main --access my-org/my-data=write
+source-coop service-account create demo-org--nightly-sync --name "Nightly sync" \
+    --github demo-org/data --branch main --access demo-org/my-data=write
 ```
 
 `create` takes values as flags, as a JSON object with `--from-file`, or both:
@@ -773,13 +773,13 @@ If `create` issues a key, it gives you the key as `sign-in add` does. But stdout
 
 ```bash
 # rename it
-source-coop service-account edit my-org--nightly-sync --name "Nightly sync"
+source-coop service-account edit demo-org--nightly-sync --name "Nightly sync"
 
 # a form of its name and products
-source-coop service-account edit my-org--nightly-sync
+source-coop service-account edit demo-org--nightly-sync
 
 # --enable lets it sign in again
-source-coop service-account edit my-org--nightly-sync --disable
+source-coop service-account edit demo-org--nightly-sync --disable
 ```
 
 `--disable` stops all sign-ins as the service account. It keeps its sign-ins and products. `--enable` lets its workflows and its keys that are not revoked sign in again.
@@ -792,7 +792,7 @@ With no flags, `edit` opens a form of its name and products (see [Access to prod
 
 ```bash
 # asks you to type its ID
-source-coop service-account delete my-org--nightly-sync
+source-coop service-account delete demo-org--nightly-sync
 ```
 
 `delete` removes the service account, its sign-ins and its access to products. Type its ID to confirm, or use `--yes`.
@@ -807,7 +807,7 @@ A service account can read, or read and write, its owner's products. Each grant 
 - `edit --access` gives access, changes the role, or removes access (`=none`).
 
 ```bash
-source-coop service-account edit my-org--nightly-sync --access my-org/my-data=write --access my-org/old-data=none
+source-coop service-account edit demo-org--nightly-sync --access demo-org/my-data=write --access demo-org/old-data=none
 ```
 
 If the product already has that role, or has no access to remove, nothing changes. Thus you can run an edit two times safely.
@@ -833,19 +833,19 @@ A service account signs in in one of two ways:
 
 ```bash
 # trust runs on a branch
-source-coop service-account sign-in add my-org--nightly-sync --github my-org/data --branch main
+source-coop service-account sign-in add demo-org--nightly-sync --github demo-org/data --branch main
 
 # trust runs in a GitHub environment
-source-coop service-account sign-in add my-org--nightly-sync --github my-org/data --environment production
+source-coop service-account sign-in add demo-org--nightly-sync --github demo-org/data --environment production
 
 # trust a subject as it is
-source-coop service-account sign-in add my-org--nightly-sync --subject repo:my-org/data:ref:refs/tags/v1
+source-coop service-account sign-in add demo-org--nightly-sync --subject repo:demo-org/data:ref:refs/tags/v1
 
 # remove a trust by its subject
-source-coop service-account sign-in remove my-org--nightly-sync repo:my-org/data:ref:refs/heads/main
+source-coop service-account sign-in remove demo-org--nightly-sync repo:demo-org/data:ref:refs/heads/main
 
 # select a sign-in
-source-coop service-account sign-in remove my-org--nightly-sync -i
+source-coop service-account sign-in remove demo-org--nightly-sync -i
 ```
 
 - `--github OWNER/REPO` with `--branch`, `--tag` or `--environment` makes the subject that GitHub's tokens contain, such as `repo:OWNER/REPO:ref:refs/heads/main`.
@@ -864,16 +864,16 @@ At a terminal, without these flags, `sign-in add` asks for the repository and th
 
 ```bash
 # issue a key that expires in a year, and save it to a file
-source-coop service-account sign-in add my-org--nightly-sync --key "HPC cron job" --expires 1y --out ~/.source-coop/nightly.key
+source-coop service-account sign-in add demo-org--nightly-sync --key "HPC cron job" --expires 1y --out ~/.source-coop/nightly.key
 
 # piped: only the key on stdout
-key=$(source-coop service-account sign-in add my-org--nightly-sync --key "HPC cron job")
+key=$(source-coop service-account sign-in add demo-org--nightly-sync --key "HPC cron job")
 
 # a new expiry, from now
-source-coop service-account sign-in edit my-org--nightly-sync key:a1B2c3 --expires never
+source-coop service-account sign-in edit demo-org--nightly-sync key:a1B2c3 --expires never
 
 # revoke it; asks you to type key:a1B2c3
-source-coop service-account sign-in remove my-org--nightly-sync key:a1B2c3
+source-coop service-account sign-in remove demo-org--nightly-sync key:a1B2c3
 ```
 
 The CLI shows a key one time only, when it issues the key:
@@ -901,11 +901,11 @@ Workflows and scripts sign in with standard AWS tools, not with this CLI. `usage
 
 ```bash
 # a workflow that uses aws-actions/configure-aws-credentials
-source-coop service-account usage my-org--nightly-sync --subject repo:my-org/data:ref:refs/heads/main \
+source-coop service-account usage demo-org--nightly-sync --subject repo:demo-org/data:ref:refs/heads/main \
     > .github/workflows/source-coop.yml
 
 # the AWS_* variables for a key in a file
-source-coop service-account usage my-org--nightly-sync --key
+source-coop service-account usage demo-org--nightly-sync --key
 ```
 
 At a terminal, without `--subject` or `--key`, `usage` asks which sign-in to show.
@@ -987,9 +987,9 @@ source-coop completions powershell | Out-String | Invoke-Expression
 
 TAB then completes commands, flags, flag values and record names:
 
-- `source-coop product view my-org/<TAB>` shows the products of `my-org`. Before the `/`, it shows the accounts that you are a member of.
+- `source-coop product view demo-org/<TAB>` shows the products of `demo-org`. Before the `/`, it shows the accounts that you are a member of.
 - `source-coop account view <TAB>` shows your account and the organizations that you are a member of.
-- `source-coop service-account view my<TAB>` shows full service account IDs, such as `my-org--nightly-sync`. It does not complete the ID of a new service account for `create`.
+- `source-coop service-account view my<TAB>` shows full service account IDs, such as `demo-org--nightly-sync`. It does not complete the ID of a new service account for `create`.
 
 ![Shell completion: TAB lists products and service accounts from the API](docs/demos/completion.svg)
 
@@ -1087,17 +1087,17 @@ To send a request through the CLI, see [Any API request](#any-api-request).
 
 ```bash
 # GET, with a query parameter
-source-coop api products/my-org -q limit=5
+source-coop api products/demo-org -q limit=5
 
 # POST, with fields from flags
-source-coop api products/my-org -f product_id=new -f title="New" -f description="" \
+source-coop api products/demo-org -f product_id=new -f title="New" -f description="" \
   -f visibility=public -f data_connection_id=my-connection
 
 # PATCH, with fields from a file and a flag (the flag wins)
-source-coop api products/my-org/new -X PATCH -F changes.json -f title="Renamed"
+source-coop api products/demo-org/new -X PATCH -F changes.json -f title="Renamed"
 
 # PATCH, with the body from stdin
-echo '{"title": "Renamed", "tags": ["a"]}' | source-coop api products/my-org/new -X PATCH -F -
+echo '{"title": "Renamed", "tags": ["a"]}' | source-coop api products/demo-org/new -X PATCH -F -
 ```
 
 | Flag | Does |
