@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/source-cooperative/source-coop-cli/compare/v0.4.0...v0.4.1) (2026-12-05)
+
+
+### Bug Fixes
+
+* name the type of the PKCE bytes so Windows builds ([62cdcec](https://github.com/source-cooperative/source-coop-cli/commit/62cdcec404c6aa4b3c769f7995ee7f8ddcd81589))
+
 ## [0.4.0](https://github.com/source-cooperative/source-coop-cli/compare/v0.3.0...v0.4.0) (2026-12-05)
 
 
