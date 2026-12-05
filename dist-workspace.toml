@@ -27,6 +27,16 @@ publish-jobs = ["homebrew"]
 # Allow CI file to be manually customized
 allow-dirty = ["ci"]
 
+# GitHub retires its macOS images after about two years (macos-14 went on
+# 2026-11-02, and dist still defaults to it), and the Intel ones are ending. The
+# floating labels follow GitHub's current images, and the Intel build is
+# cross-compiled on the Apple silicon runner, as the preview build does.
+# Linux stays on ubuntu-22.04 so the binary runs on older glibc.
+[dist.github-custom-runners]
+aarch64-apple-darwin = "macos-latest"
+x86_64-apple-darwin = "macos-latest"
+x86_64-pc-windows-msvc = "windows-latest"
+
 [dist.dependencies.apt]
 libdbus-1-dev = { version = "*", targets = ["x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu"] }
 pkg-config = { version = "*", targets = ["x86_64-unknown-linux-gnu", "aarch64-unknown-linux-gnu"] }
