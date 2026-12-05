@@ -75,10 +75,10 @@
 <span class="nf">source-coop</span><span class="w"> </span>account<span class="w"> </span>list<span class="w"> </span><span class="na">-i</span>
 
 <span class="c1"># one account: its name, websites, email, bio and dates</span>
-<span class="nf">source-coop</span><span class="w"> </span>account<span class="w"> </span>view<span class="w"> </span>my-org
+<span class="nf">source-coop</span><span class="w"> </span>account<span class="w"> </span>view<span class="w"> </span>demo-org
 
 <span class="c1"># open its page in the browser</span>
-<span class="nf">source-coop</span><span class="w"> </span>account<span class="w"> </span>view<span class="w"> </span>my-org<span class="w"> </span><span class="na">-w</span>
+<span class="nf">source-coop</span><span class="w"> </span>account<span class="w"> </span>view<span class="w"> </span>demo-org<span class="w"> </span><span class="na">-w</span>
 </code></pre>
 <p><code>list</code> shows one row for each account: its ID, its type (<code>individual</code> or <code>organization</code>) and its name. On a terminal, it shows them in your pager (<code>--no-pager</code> prints directly). When piped, the rows are tab-separated, with no header. A disabled organization is left out, with a note, unless you are one of its owners or maintainers: source.coop doesn't show it to its other members. <code>list</code> and <code>view</code> show only some of an account's fields. <code>--json</code> has all of them, such as its flags.</p>
 <figure class="demo" data-demo="account-list"><noscript><img src="../demos/account-list.svg" alt="account list, view, then list --json"></noscript><figcaption><code>account list</code>, <code>view</code>, then <code>list --json</code></figcaption></figure>
@@ -87,31 +87,31 @@
 <span class="nf">source-coop</span><span class="w"> </span>account<span class="w"> </span>create
 
 <span class="c1"># from flags; --website can be repeated</span>
-<span class="nf">source-coop</span><span class="w"> </span>account<span class="w"> </span>create<span class="w"> </span>my-org<span class="w"> </span><span class="na">--name</span><span class="w"> </span><span class="s2">"My Org"</span><span class="w"> </span><span class="na">--bio</span><span class="w"> </span><span class="s2">"Open climate data"</span><span class="w"> </span><span class="na">--website</span><span class="w"> </span>my-org.example
+<span class="nf">source-coop</span><span class="w"> </span>account<span class="w"> </span>create<span class="w"> </span>demo-org<span class="w"> </span><span class="na">--name</span><span class="w"> </span><span class="s2">"My Org"</span><span class="w"> </span><span class="na">--bio</span><span class="w"> </span><span class="s2">"Open climate data"</span><span class="w"> </span><span class="na">--website</span><span class="w"> </span>demo-org.example
 
 <span class="c1"># from a file or stdin; flags win</span>
-<span class="nb">echo</span><span class="w"> </span><span class="s1">'{"name": "My Org", "email": "data@my-org.example"}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nf">source-coop</span><span class="w"> </span>account<span class="w"> </span>create<span class="w"> </span>my-org<span class="w"> </span><span class="na">-F</span><span class="w"> </span><span class="na">-</span><span class="w"> </span><span class="na">--json</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s1">'{"name": "My Org", "email": "data@demo-org.example"}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nf">source-coop</span><span class="w"> </span>account<span class="w"> </span>create<span class="w"> </span>demo-org<span class="w"> </span><span class="na">-F</span><span class="w"> </span><span class="na">-</span><span class="w"> </span><span class="na">--json</span>
 </code></pre>
 <p>You become the organization's owner. You can create organizations only if source.coop has given your account permission. Otherwise the API refuses with exit code 4.</p>
-<p>The name defaults to one made from the ID, as on the web: <code>my-org</code> becomes <code>My Org</code>. If the ID is taken, the CLI asks for another. Going back, drafts and the sign-in check work as for products (see <a href="../prompts/">Prompts</a>). <code>create</code> prints the organization's page on stdout, so <code>url=$(source-coop account create …)</code> works.</p>
+<p>The name defaults to one made from the ID, as on the web: <code>demo-org</code> becomes <code>My Org</code>. If the ID is taken, the CLI asks for another. Going back, drafts and the sign-in check work as for products (see <a href="../prompts/">Prompts</a>). <code>create</code> prints the organization's page on stdout, so <code>url=$(source-coop account create …)</code> works.</p>
 <p>People get their accounts when they sign up on the website. To create an account for software, use <a href="../service-accounts/"><code>service-account create</code></a>.</p>
 <figure class="demo" data-demo="account-create"><noscript><img src="../demos/account-create.svg" alt="account create: prompts, going back, a review, then a taken ID"></noscript><figcaption><code>account create</code>: prompts, going back, a review, then a taken ID</figcaption></figure>
 <h3 id="edit">Edit</h3>
 <pre><code class="language-bash"><span class="c1"># the edit form: name, bio and location</span>
-<span class="nf">source-coop</span><span class="w"> </span>account<span class="w"> </span>edit<span class="w"> </span>my-org
+<span class="nf">source-coop</span><span class="w"> </span>account<span class="w"> </span>edit<span class="w"> </span>demo-org
 
 <span class="c1"># select the account first</span>
 <span class="nf">source-coop</span><span class="w"> </span>account<span class="w"> </span>edit<span class="w"> </span><span class="na">-i</span>
 
 <span class="c1"># from flags; an empty string clears a field</span>
-<span class="nf">source-coop</span><span class="w"> </span>account<span class="w"> </span>edit<span class="w"> </span>my-org<span class="w"> </span><span class="na">--bio</span><span class="w"> </span><span class="s2">"Open climate data"</span><span class="w"> </span><span class="na">--location</span><span class="w"> </span><span class="s2">""</span>
-<span class="nf">source-coop</span><span class="w"> </span>account<span class="w"> </span>edit<span class="w"> </span>my-org<span class="w"> </span><span class="na">--website</span><span class="w"> </span>my-org.example<span class="w"> </span><span class="na">--website</span><span class="w"> </span>docs.my-org.example<span class="w">   </span><span class="c1"># replaces the websites</span>
-<span class="nf">source-coop</span><span class="w"> </span>account<span class="w"> </span>edit<span class="w"> </span>my-org<span class="w"> </span><span class="na">--email</span><span class="w"> </span>data@my-org.example<span class="w"> </span><span class="na">--ror-id</span><span class="w"> </span>05abc1234
+<span class="nf">source-coop</span><span class="w"> </span>account<span class="w"> </span>edit<span class="w"> </span>demo-org<span class="w"> </span><span class="na">--bio</span><span class="w"> </span><span class="s2">"Open climate data"</span><span class="w"> </span><span class="na">--location</span><span class="w"> </span><span class="s2">""</span>
+<span class="nf">source-coop</span><span class="w"> </span>account<span class="w"> </span>edit<span class="w"> </span>demo-org<span class="w"> </span><span class="na">--website</span><span class="w"> </span>demo-org.example<span class="w"> </span><span class="na">--website</span><span class="w"> </span>docs.demo-org.example<span class="w">   </span><span class="c1"># replaces the websites</span>
+<span class="nf">source-coop</span><span class="w"> </span>account<span class="w"> </span>edit<span class="w"> </span>demo-org<span class="w"> </span><span class="na">--email</span><span class="w"> </span>data@demo-org.example<span class="w"> </span><span class="na">--ror-id</span><span class="w"> </span>05abc1234
 <span class="nf">source-coop</span><span class="w"> </span>account<span class="w"> </span>edit<span class="w"> </span>my-ada<span class="w"> </span><span class="na">--orcid</span><span class="w"> </span><span class="m">0000</span><span class="na">-0002-1825-0097</span>
 
 <span class="c1"># turn an organization off, or back on</span>
-<span class="nf">source-coop</span><span class="w"> </span>account<span class="w"> </span>edit<span class="w"> </span>my-org<span class="w"> </span><span class="na">--disable</span>
-<span class="nf">source-coop</span><span class="w"> </span>account<span class="w"> </span>edit<span class="w"> </span>my-org<span class="w"> </span><span class="na">--enable</span>
+<span class="nf">source-coop</span><span class="w"> </span>account<span class="w"> </span>edit<span class="w"> </span>demo-org<span class="w"> </span><span class="na">--disable</span>
+<span class="nf">source-coop</span><span class="w"> </span>account<span class="w"> </span>edit<span class="w"> </span>demo-org<span class="w"> </span><span class="na">--enable</span>
 </code></pre>
 <p>You can edit your own account and the organizations you own or maintain. Only owners can disable or enable an organization. A disabled account can't sign in, and nothing new can be attached to it.</p>
 <p>There is no <code>account delete</code>: source.coop never deletes people or organizations. Use <code>--disable</code>.</p>

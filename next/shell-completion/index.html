@@ -81,9 +81,9 @@ source-coop completions powershell | Out-String | Invoke-Expression
 </code></pre>
 <p>TAB then completes commands, flags, flag values and record names:</p>
 <ul>
-<li><code>source-coop product view my-org/&lt;TAB&gt;</code> shows the products of <code>my-org</code>. Before the <code>/</code>, it shows the accounts that you are a member of.</li>
+<li><code>source-coop product view demo-org/&lt;TAB&gt;</code> shows the products of <code>demo-org</code>. Before the <code>/</code>, it shows the accounts that you are a member of.</li>
 <li><code>source-coop account view &lt;TAB&gt;</code> shows your account and the organizations that you are a member of.</li>
-<li><code>source-coop service-account view my&lt;TAB&gt;</code> shows full service account IDs, such as <code>my-org--nightly-sync</code>. It does not complete the ID of a new service account for <code>create</code>.</li>
+<li><code>source-coop service-account view my&lt;TAB&gt;</code> shows full service account IDs, such as <code>demo-org--nightly-sync</code>. It does not complete the ID of a new service account for <code>create</code>.</li>
 </ul>
 <figure class="demo" data-demo="completion"><noscript><img src="../demos/completion.svg" alt="Shell completion: TAB lists products and service accounts from the API"></noscript><figcaption>Shell completion: TAB lists products and service accounts from the API</figcaption></figure>
 <p>How completion works:</p>

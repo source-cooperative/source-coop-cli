@@ -69,7 +69,7 @@
 <span class="nf">source-coop</span><span class="w"> </span>product<span class="w"> </span>list
 
 <span class="c1"># the products of one account, as JSON</span>
-<span class="nf">source-coop</span><span class="w"> </span>product<span class="w"> </span>list<span class="w"> </span>my-org<span class="w"> </span><span class="na">--json</span>
+<span class="nf">source-coop</span><span class="w"> </span>product<span class="w"> </span>list<span class="w"> </span>demo-org<span class="w"> </span><span class="na">--json</span>
 
 <span class="c1"># one row for each product; tab-separated when piped</span>
 <span class="nf">source-coop</span><span class="w"> </span>product<span class="w"> </span>list<span class="w"> </span><span class="na">--format</span><span class="w"> </span>table
@@ -84,16 +84,16 @@
 <span class="nf">source-coop</span><span class="w"> </span>product<span class="w"> </span>list<span class="w"> </span><span class="na">-L</span><span class="w"> </span><span class="m">100</span>
 
 <span class="c1"># move through them full screen (see "Browsing with -i")</span>
-<span class="nf">source-coop</span><span class="w"> </span>product<span class="w"> </span>list<span class="w"> </span>my-org<span class="w"> </span><span class="na">-i</span>
+<span class="nf">source-coop</span><span class="w"> </span>product<span class="w"> </span>list<span class="w"> </span>demo-org<span class="w"> </span><span class="na">-i</span>
 
 <span class="c1"># one product</span>
-<span class="nf">source-coop</span><span class="w"> </span>product<span class="w"> </span>view<span class="w"> </span>my-org/my-product
+<span class="nf">source-coop</span><span class="w"> </span>product<span class="w"> </span>view<span class="w"> </span>demo-org/my-product
 
 <span class="c1"># open its page in the browser</span>
-<span class="nf">source-coop</span><span class="w"> </span>product<span class="w"> </span>view<span class="w"> </span>my-org/my-product<span class="w"> </span><span class="na">-w</span>
+<span class="nf">source-coop</span><span class="w"> </span>product<span class="w"> </span>view<span class="w"> </span>demo-org/my-product<span class="w"> </span><span class="na">-w</span>
 
 <span class="c1"># its screen, with shortcuts; with no name, select one first</span>
-<span class="nf">source-coop</span><span class="w"> </span>product<span class="w"> </span>view<span class="w"> </span>my-org/my-product<span class="w"> </span><span class="na">-i</span>
+<span class="nf">source-coop</span><span class="w"> </span>product<span class="w"> </span>view<span class="w"> </span>demo-org/my-product<span class="w"> </span><span class="na">-i</span>
 </code></pre>
 <p><code>list</code> has two formats:</p>
 <ul>
@@ -102,7 +102,7 @@
 </ul>
 <p>On a terminal, <code>list</code> shows the products in your pager and gets more pages as you read. In other cases, it stops at <code>--limit</code>. To continue from there, give <code>--cursor</code> the cursor that the last list printed.</p>
 <p><code>view</code> and the details format show the product's <code>S3</code> path and the data proxy to read it through, such as <code>s3://demo-org/demo-data/ on https://data.source.coop</code>. An S3 tool needs both: the path alone sends requests to AWS. With <code>--json</code>, each product also has <code>s3_uri</code> and <code>s3_endpoint</code>, the proxy (<code>--proxy-url</code>, <code>https://data.source.coop</code> by default) to send requests to. Use those, not a mirror's <code>prefix</code>, which is where the proxy keeps the data in its storage. Public data can be read without signing in:</p>
-<pre><code class="language-bash"><span class="nv">p</span><span class="o">=</span><span class="k">$(</span><span class="nf">source-coop</span><span class="w"> </span>product<span class="w"> </span>view<span class="w"> </span>my-org/my-product<span class="w"> </span><span class="na">--json</span><span class="k">)</span>
+<pre><code class="language-bash"><span class="nv">p</span><span class="o">=</span><span class="k">$(</span><span class="nf">source-coop</span><span class="w"> </span>product<span class="w"> </span>view<span class="w"> </span>demo-org/my-product<span class="w"> </span><span class="na">--json</span><span class="k">)</span>
 <span class="nf">aws</span><span class="w"> </span>s3<span class="w"> </span>ls<span class="w"> </span><span class="s2">"</span><span class="k">$(</span><span class="nf">jq</span><span class="w"> </span><span class="na">-r</span><span class="w"> </span>.s3_uri<span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="s2">"</span><span class="nv">$p</span><span class="s2">"</span><span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="na">--endpoint-url</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span><span class="nf">jq</span><span class="w"> </span><span class="na">-r</span><span class="w"> </span>.s3_endpoint<span class="w"> </span><span class="o">&lt;&lt;&lt;</span><span class="s2">"</span><span class="nv">$p</span><span class="s2">"</span><span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="na">--no-sign-request</span>
 </code></pre>
 <p>To read restricted data or to write, see <a href="../reading-data-with-aws-tools/">Reading data with AWS tools</a>.</p>
@@ -114,14 +114,14 @@
 <span class="nf">source-coop</span><span class="w"> </span>product<span class="w"> </span>create
 
 <span class="c1"># asks for the other values</span>
-<span class="nf">source-coop</span><span class="w"> </span>product<span class="w"> </span>create<span class="w"> </span>my-org/my-product
+<span class="nf">source-coop</span><span class="w"> </span>product<span class="w"> </span>create<span class="w"> </span>demo-org/my-product
 
 <span class="c1"># all values from flags</span>
-<span class="nf">source-coop</span><span class="w"> </span>product<span class="w"> </span>create<span class="w"> </span>my-org/my-product<span class="w"> </span><span class="na">-t</span><span class="w"> </span><span class="s2">"My product"</span><span class="w"> </span><span class="na">-d</span><span class="w"> </span><span class="s2">"What's in it"</span><span class="w"> </span><span class="se">\</span>
+<span class="nf">source-coop</span><span class="w"> </span>product<span class="w"> </span>create<span class="w"> </span>demo-org/my-product<span class="w"> </span><span class="na">-t</span><span class="w"> </span><span class="s2">"My product"</span><span class="w"> </span><span class="na">-d</span><span class="w"> </span><span class="s2">"What's in it"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">    </span><span class="na">--visibility</span><span class="w"> </span>public<span class="w"> </span><span class="na">--data-connection</span><span class="w"> </span>my-connection
 
 <span class="c1"># values from JSON on stdin</span>
-<span class="nb">echo</span><span class="w"> </span><span class="s1">'{"title": "My product"}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nf">source-coop</span><span class="w"> </span>product<span class="w"> </span>create<span class="w"> </span>my-org/my-product<span class="w"> </span><span class="na">-F</span><span class="w"> </span><span class="na">-</span>
+<span class="nb">echo</span><span class="w"> </span><span class="s1">'{"title": "My product"}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span><span class="nf">source-coop</span><span class="w"> </span>product<span class="w"> </span>create<span class="w"> </span>demo-org/my-product<span class="w"> </span><span class="na">-F</span><span class="w"> </span><span class="na">-</span>
 </code></pre>
 <p>Give the values as flags (<code>--title</code>, <code>--description</code>, <code>--visibility</code>, <code>--data-connection</code>), as a JSON object with <code>--from-file PATH</code> (<code>-</code> for stdin), or both. Flags take priority.</p>
 <p>At a terminal, <code>create</code> asks for the missing values, with the web form's defaults:</p>
@@ -136,16 +136,16 @@
 <figure class="demo" data-demo="product-create"><noscript><img src="../demos/product-create.svg" alt="product create with prompts: ↑ goes back a question, then the review"></noscript><figcaption><code>product create</code> with prompts: ↑ goes back a question, then the review</figcaption></figure>
 <h3 id="edit-1">Edit</h3>
 <pre><code class="language-bash"><span class="c1"># a form of its fields</span>
-<span class="nf">source-coop</span><span class="w"> </span>product<span class="w"> </span>edit<span class="w"> </span>my-org/my-product
+<span class="nf">source-coop</span><span class="w"> </span>product<span class="w"> </span>edit<span class="w"> </span>demo-org/my-product
 
 <span class="c1"># change one field</span>
-<span class="nf">source-coop</span><span class="w"> </span>product<span class="w"> </span>edit<span class="w"> </span>my-org/my-product<span class="w"> </span><span class="na">--visibility</span><span class="w"> </span>unlisted
+<span class="nf">source-coop</span><span class="w"> </span>product<span class="w"> </span>edit<span class="w"> </span>demo-org/my-product<span class="w"> </span><span class="na">--visibility</span><span class="w"> </span>unlisted
 
 <span class="c1"># change one field and print the result as JSON</span>
-<span class="nf">source-coop</span><span class="w"> </span>product<span class="w"> </span>edit<span class="w"> </span>my-org/my-product<span class="w"> </span><span class="na">-d</span><span class="w"> </span><span class="s2">"New description"</span><span class="w"> </span><span class="na">--json</span>
+<span class="nf">source-coop</span><span class="w"> </span>product<span class="w"> </span>edit<span class="w"> </span>demo-org/my-product<span class="w"> </span><span class="na">-d</span><span class="w"> </span><span class="s2">"New description"</span><span class="w"> </span><span class="na">--json</span>
 
 <span class="c1"># --enable makes it active again (admins only)</span>
-<span class="nf">source-coop</span><span class="w"> </span>product<span class="w"> </span>edit<span class="w"> </span>my-org/my-product<span class="w"> </span><span class="na">--disable</span>
+<span class="nf">source-coop</span><span class="w"> </span>product<span class="w"> </span>edit<span class="w"> </span>demo-org/my-product<span class="w"> </span><span class="na">--disable</span>
 
 <span class="c1"># select one of your account's products</span>
 <span class="nf">source-coop</span><span class="w"> </span>product<span class="w"> </span>edit<span class="w"> </span><span class="na">-i</span>
@@ -163,13 +163,13 @@
 <figure class="demo" data-demo="product-edit"><noscript><img src="../demos/product-edit.svg" alt="product edit: the edit form, then a flag"></noscript><figcaption><code>product edit</code>: the edit form, then a flag</figcaption></figure>
 <h3 id="delete">Delete</h3>
 <pre><code class="language-bash"><span class="c1"># asks you to type the name</span>
-<span class="nf">source-coop</span><span class="w"> </span>product<span class="w"> </span>delete<span class="w"> </span>my-org/my-product
+<span class="nf">source-coop</span><span class="w"> </span>product<span class="w"> </span>delete<span class="w"> </span>demo-org/my-product
 
 <span class="c1"># keep its objects in storage</span>
-<span class="nf">source-coop</span><span class="w"> </span>product<span class="w"> </span>delete<span class="w"> </span>my-org/my-product<span class="w"> </span><span class="na">--preserve-data</span>
+<span class="nf">source-coop</span><span class="w"> </span>product<span class="w"> </span>delete<span class="w"> </span>demo-org/my-product<span class="w"> </span><span class="na">--preserve-data</span>
 
 <span class="c1"># no questions, for scripts</span>
-<span class="nf">source-coop</span><span class="w"> </span>product<span class="w"> </span>delete<span class="w"> </span>my-org/my-product<span class="w"> </span><span class="na">--yes</span><span class="w"> </span><span class="na">--json</span>
+<span class="nf">source-coop</span><span class="w"> </span>product<span class="w"> </span>delete<span class="w"> </span>demo-org/my-product<span class="w"> </span><span class="na">--yes</span><span class="w"> </span><span class="na">--json</span>
 
 <span class="c1"># select one of your account's products</span>
 <span class="nf">source-coop</span><span class="w"> </span>product<span class="w"> </span>delete<span class="w"> </span><span class="na">-i</span>

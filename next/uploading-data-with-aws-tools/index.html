@@ -65,13 +65,13 @@
 <h1 id="uploading-data-with-aws-tools">Uploading data with AWS tools</h1>
 <p>The profile from <a href="../reading-data-with-aws-tools/">Reading data with AWS tools</a> also writes:</p>
 <pre><code class="language-bash"><span class="c1"># one file</span>
-<span class="nf">aws</span><span class="w"> </span>s3<span class="w"> </span>cp<span class="w"> </span>data.parquet<span class="w"> </span>s3://my-org/my-data/data.parquet<span class="w"> </span><span class="na">--profile</span><span class="w"> </span>source-coop
+<span class="nf">aws</span><span class="w"> </span>s3<span class="w"> </span>cp<span class="w"> </span>data.parquet<span class="w"> </span>s3://demo-org/my-data/data.parquet<span class="w"> </span><span class="na">--profile</span><span class="w"> </span>source-coop
 
 <span class="c1"># a folder, copying only new and changed files</span>
-<span class="nf">aws</span><span class="w"> </span>s3<span class="w"> </span>sync<span class="w"> </span>./output<span class="w"> </span>s3://my-org/my-data/output/<span class="w"> </span><span class="na">--profile</span><span class="w"> </span>source-coop
+<span class="nf">aws</span><span class="w"> </span>s3<span class="w"> </span>sync<span class="w"> </span>./output<span class="w"> </span>s3://demo-org/my-data/output/<span class="w"> </span><span class="na">--profile</span><span class="w"> </span>source-coop
 
 <span class="c1"># remove an object</span>
-<span class="nf">aws</span><span class="w"> </span>s3<span class="w"> </span>rm<span class="w"> </span>s3://my-org/my-data/old.parquet<span class="w"> </span><span class="na">--profile</span><span class="w"> </span>source-coop
+<span class="nf">aws</span><span class="w"> </span>s3<span class="w"> </span>rm<span class="w"> </span>s3://demo-org/my-data/old.parquet<span class="w"> </span><span class="na">--profile</span><span class="w"> </span>source-coop
 </code></pre>
 <p>The data proxy accepts a write when all of these are true. Otherwise it answers <code>AccessDenied</code>.</p>
 <ul>
@@ -79,7 +79,7 @@
 <li><strong>Its data connection accepts writes.</strong> A read-only connection refuses them, whoever writes.</li>
 <li><strong>Your role writes.</strong> The default role does. <code>ReadOnly</code> does not.</li>
 </ul>
-<p>Name the object, or end the path with <code>/</code>. <code>aws s3 cp data.parquet s3://my-org/my-data</code> has no object key, and the proxy refuses it with <code>Missing object key</code>.</p>
+<p>Name the object, or end the path with <code>/</code>. <code>aws s3 cp data.parquet s3://demo-org/my-data</code> has no object key, and the proxy refuses it with <code>Missing object key</code>.</p>
 <p>To upload from a GitHub Actions workflow or a script, sign in as a <a href="../service-accounts/">service account</a> with write access to the product (see <a href="../service-accounts/#access-to-products">Access to products</a>). <code>service-account usage</code> prints a workflow that signs in (see <a href="../service-accounts/#use-a-service-account">Use a service account</a>). Replace its last step, <code>aws s3 ls</code>, with your <code>aws s3 sync</code>.</p>
 
     <nav class="pager" aria-label="Pages"><a class="pager-prev" href="../reading-data-with-aws-tools/" rel="prev"><span>Previous</span>Reading data with AWS tools</a><a class="pager-next" href="../accounts/" rel="next"><span>Next</span>Accounts</a></nav>
