@@ -333,7 +333,7 @@ struct Pkce {
 
 fn generate_pkce() -> Pkce {
     let mut rng = rand::thread_rng();
-    let bytes: Vec<u8> = (0..32).map(|_| rng.gen()).collect();
+    let bytes: Vec<u8> = (0..32).map(|_| rng.gen::<u8>()).collect();
     let verifier = URL_SAFE_NO_PAD.encode(&bytes);
 
     let mut hasher = Sha256::new();

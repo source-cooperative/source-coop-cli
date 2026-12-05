@@ -38,3 +38,18 @@ jobs:
           toolchain: stable
       - uses: Swatinem/rust-cache@v2
       - run: cargo test
+
+  # The release builds for Windows, and a type that only Windows's dependencies
+  # make ambiguous broke it once (v0.4.0). Compile there on release-please's
+  # branch, so a release PR can't merge with a Windows build that fails.
+  windows:
+    name: Windows build
+    if: startsWith(github.ref_name, 'release-please--')
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@v1
+        with:
+          toolchain: stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo check --all-targets
